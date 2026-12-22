@@ -4,18 +4,22 @@
   "description": "Shreshtha Modi works on AI safety: model organisms with secret loyalties, hallucination in Hindi and multi-turn conversations, and audits of web-scale training data.",
   "about": {
     "paragraphs": [
-      "Hi there! I am Shreshtha. I work on using machine learning to improve the quality of life of everyone surrounding me. More recently, my area of focus has shifted towards making AI models safer. I am passionate about open source.",
-      "I also like to write, and you can find my thoughts and experiments related to AI safety on [LessWrong](https://www.lesswrong.com/users/shreshtha-modi), and for more general blogs, you can check out my [Hashnode](https://shreshtha.hashnode.dev/). I also maintain an [RSS feed](/rss.html): a dump of my research notes, updated every two weeks."
+      "Hi there! I am Shreshtha. I work on using machine learning to improve the quality of life of everyone surrounding me. More recently, my area of focus has shifted towards making AI models safer. I am passionate about open source and AI safety. Two things I've built that I'm proud of are my [R package](https://github.com/shreshtha48/USCensus2020) and my [master's thesis](https://shreshtha.hashnode.dev/approximating-faster-transformers).",
+      "I also like to write, and you can find my thoughts and experiments related to AI safety on [LessWrong](https://www.lesswrong.com/users/shreshtha-modi), and for more general blogs, you can check out my [Hashnode](https://shreshtha.hashnode.dev/). I also maintain an [RSS feed](/rss.html): a dump of my research notes, updated bi-weekly.",
+      "I am looking for either research collaborations or a full-time job."
     ]
   },
   "now": {
     "label": "currently",
-    "text": "Exploring secret loyalties and loss of control."
+    "text": [
+      "Studying the properties of data which induce backdoors.",
+      "Exploring secret loyalties and loss of control."
+    ]
   },
   "research_intro": "AI safety and evaluation work first, then other projects. Code for most of it is on GitHub.",
   "writing_intro": "Research write-ups on LessWrong and tutorials on my blog, ShreshthaVectorMachine, newest first.",
   "reading_intro": "Papers and posts I read, with my notes on them. Newest first.",
-  "cv_intro": "The same as my resume.",
+  "cv_intro": "",
   "links": [
     {
       "label": "Email",
@@ -116,10 +120,13 @@
   ],
   "feed": {
     "title": "Shreshtha Modi: research notes",
-    "description": "A dump of my research notes, updated every two weeks."
+    "description": "A dump of my research notes, updated bi-weekly."
   },
   "reading_feed": {
     "title": "Shreshtha Modi: reading notes",
     "description": "Papers and posts I read, with my notes on them."
+  },
+  "cv_headings": {
+    "gsoc": "Student Developer, Google Summer of Code (R Organization)"
   }
 }

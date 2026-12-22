@@ -80,14 +80,6 @@ def first_sentences(text: str, limit: int = 320) -> str:
     return cut[: end + 1] if end > 80 else cut.rsplit(" ", 1)[0] + "…"
 
 
-def one_line(text: str, limit: int = 170) -> str:
-    """The first sentence of a post's summary, for the writing list."""
-    text = " ".join((text or "").split())
-    m = re.match(r"(.+?[.?!])(\s|$)", text)
-    s = m.group(1) if m and len(m.group(1)) <= limit else text
-    return s if len(s) <= limit else s[:limit].rsplit(" ", 1)[0] + "…"
-
-
 def clean_title(t: str) -> str:
     return " ".join(t.split()).rstrip(":").strip()
 
@@ -339,9 +331,10 @@ NAV = [("index.html", "Home"), ("research.html", "Research"), ("writing.html", "
        ("cv.html", "CV")]
 
 
-def win(title: str, inner: str, cls: str = "", attrs: str = "", tag: str = "section") -> str:
-    return (f'<{tag} class="win {cls}"{attrs}><div class="tb"><span class="box"></span>'
-            f'<h2>{esc(title)}</h2></div>{inner}</{tag}>')
+def win(title: str, inner: str, cls: str = "", attrs: str = "", tag: str = "section", heading: bool = True) -> str:
+    t = f'<h2>{esc(title)}</h2>' if heading else f'<span class="t">{esc(title)}</span>'
+    return (f'<{tag} class="win {cls}" aria-label="{esc(title)}"{attrs}><div class="tb"><span class="box" aria-hidden="true"></span>'
+            f'{t}</div>{inner}</{tag}>')
 
 
 class Site:
@@ -395,6 +388,10 @@ class Site:
 <meta property="og:description" content="{esc(desc)}">
 <meta property="og:url" content="{esc(canonical)}">
 <meta property="og:image" content="{self.url}/assets/photo.jpg">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#fffcf6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#221b1e" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="{b}assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="{b}assets/fonts/comic-neue-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="{b}assets/fonts/fredoka-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -405,9 +402,8 @@ class Site:
 <a class="skip" href="#main">Skip to content</a>
 <header class="top"><div class="in">
 <a class="brand" href="{self.href('index.html')}">✿ shreshtha modi</a>
-<nav class="nav" aria-label="Main">{nav}<a href="{self.href('rss.html')}"{" aria-current=page" if path == "rss.html" else ""}>RSS</a>
+<nav class="nav" aria-label="Main">{nav}<a href="{self.href('rss.html')}"{" aria-current=page" if path == "rss.html" else ""}>RSS</a></nav>
 <button class="btn toggle" id="theme-toggle" type="button" aria-pressed="false" title="Switch theme">{SUN}{MOON}<span class="label">Dark mode</span></button>
-</nav>
 </div></header>
 <main id="main" class="page">
 {body}
@@ -419,17 +415,12 @@ class Site:
 """
 
     def footer(self) -> str:
-        b = self.base
-        badges = [("rss feed", self.href("rss.html")), ("lesswrong", self.link("LessWrong")["url"]),
-                  ("hashnode", self.link("Hashnode")["url"]), ("github", self.link("GitHub")["url"]),
-                  ("email me", self.link("Email")["url"])]
-        links = "".join(f'<a class="b88" href="{esc(u)}">{esc(t)}</a>' for t, u in badges)
-        return (f'<footer class="foot"><div class="btns">{links}</div>'
+        return (f'<footer class="foot"><span>{esc(self.cfg["name"])}</span>'
                 f'<span class="lbl">last updated {self.today.day} {self.today:%b %Y}</span></footer>')
 
     def page_title(self, title: str, intro: str, extra: str = "") -> str:
         return (f'<div class="row" style="align-items:flex-end;justify-content:space-between">'
-                f'<div class="page-title"><h1><span class="hl">{esc(title)}</span></h1><p>{esc(intro)}</p></div>{extra}</div>')
+                f'<div class="page-title"><h1><span class="hl">{esc(title)}</span></h1>{f"<p>{esc(intro)}</p>" if intro else ""}</div>{extra}</div>')
 
     # ------------------------------------------------------------- pieces
 
@@ -460,22 +451,23 @@ class Site:
 <div class="polaroid"><img src="{b}assets/photo.jpg" alt="Shreshtha Modi" width="172" height="172"></div>
 <div class="txt"><h1><span class="hl">{esc(c['name'])}</span></h1>
 {bio}
-<div class="btns">{btns}</div></div></div>""", "grow")
+<div class="btns">{btns}</div></div></div>""", "grow", heading=False)
         now = c.get("now")
         alert = win("now.txt", f'<div class="now"><div class="lbl">{esc(now.get("label", "currently"))}</div>'
-                    f'<p>{inline(now["text"])}</p></div>', "", "", "aside") if now else ""
+                    + "".join(f'<p>{inline(t)}</p>' for t in (now["text"] if isinstance(now["text"], list) else [now["text"]])) + '</div>', "", "", "aside") if now else ""
         feats = "".join(f"""<article class="feat"><div class="lbl">{esc(c['labels'].get(i, ''))}</div>
 <h3>{esc(self.title_of(i))}</h3><p>{inline(c['short'][i])}</p><div class="links">{self.proj_links(i)}</div></article>"""
                         for i in c["featured"] if i in self.projects)
-        feat = win("research/featured", f'<div class="body">{feats}<a class="btn" href="{self.href("research.html")}">All research and projects</a></div>', "grow")
+        feat = win("research/featured", f'<div class="body"><div class="feats">{feats}</div>'
+                   f'<a class="btn" href="{self.href("research.html")}">All research and projects</a></div>')
         latest = "".join(f'<div><div class="lbl">{esc(self.post_label(p))}</div><a href="{esc(p["url"])}">{esc(p["title"])}</a></div>'
                          for p in self.posts[:3])
         lat = win("writing/latest", f'<div class="latest">{latest}<a class="btn" href="{self.href("writing.html")}">All {len(self.posts)} posts</a></div>',
                   "", "", "aside")
-        body = f'<div class="row">{about}<div class="side">{alert}</div></div>\n<div class="row">{feat}<div class="side">{lat}</div></div>'
+        body = f'<div class="row">{about}<div class="side">{alert}{lat}</div></div>\n{feat}'
         return self.page("index.html", "Home", body, search=(
             "A personal academic homepage styled like an old desktop: paper windows with pink pinstriped title bars on a dotted desk, "
-            "a polaroid photo, an alert pop-up, featured research and the latest posts. Comic fonts, with a light and dark mode."))
+            "a polaroid photo, a now window, the latest posts and featured research. Comic fonts, with a light and dark mode."))
 
     def research(self) -> str:
         c = self.cfg
@@ -497,18 +489,14 @@ class Site:
 
     def writing(self) -> str:
         c = self.cfg
-        feed = f"{self.url}/feed.xml"
-        sub = win("subscribe.exe", f"""<div class="subscribe"><p>{esc(c.get("feed", {}).get("description", ""))} Paste this address into any feed reader:</p>
-<div class="feedurl"><code>{esc(feed.replace('https://', ''))}</code><button class="btn" type="button" data-copy="{esc(feed)}">Copy</button></div></div>""",
-                  "", ' style="flex:0 1 430px"', "aside")
+        sub = f'<a class="btn" href="{self.href("rss.html")}">Subscribe via RSS</a>'
         years: dict[int, list] = {}
         for p in self.posts:
             years.setdefault(p["_d"].year, []).append(p)
         blocks = ""
         for y, ps in years.items():
             rows = "".join(f"""<div class="post"><span class="lbl">{esc(self.post_label(p, year=False))}</span><span>
-<a class="t" href="{esc(p['url'])}">{esc(p['title'])}</a><span class="src">{esc(p['source'])}</span>
-{f'<p>{esc(one_line(p["summary"]))}</p>' if p.get('summary') else ''}</span></div>""" for p in ps)
+<a class="t" href="{esc(p['url'])}">{esc(p['title'])}</a><span class="src">{esc(p['source'])}</span></span></div>""" for p in ps)
             blocks += f'<div class="yr"><h2>{y}</h2><div class="posts">{rows}</div></div>'
         body = (self.page_title("Writing", c["writing_intro"], sub)
                 + win(f"writing/ ({len(self.posts)} posts)", f'<div class="body">{blocks}</div>'))
@@ -523,14 +511,15 @@ class Site:
                 continue
             org, _, rest = e["org"].partition(",")
             note = ", ".join(x for x in (rest.strip(), e.get("location", "")) if x)
-            jobs += (f'<div class="job"><div class="head"><h3>{esc(e["title"])}, {esc(org)}</h3>'
+            heading = c.get("cv_headings", {}).get(e["id"]) or f'{e["title"]}, {org}'
+            jobs += (f'<div class="job"><div class="head"><h3>{esc(heading)}</h3>'
                      f'<span class="lbl">{esc(lower_dates(e["date"]))}</span></div>'
                      + (f'<div style="color:var(--muted);font-size:15.5px">{esc(note)}</div>' if note else "")
                      + f'<ul>{"".join(f"<li>{inline(x)}</li>" for x in e["bullets"])}</ul></div>')
         edu = ""
         for e in r["education"]:
             school, _, degree = e["title"].partition(" - ")
-            cpi = re.search(r"CPI:\s*([\d.]+)", e.get("details", ""))
+            cpi = re.search(r"CPI:\s*(\d+(?:\.\d+)?)", e.get("details", ""))
             edu += (f'<p><b>{esc(degree)}</b><br>{esc(school)}<br><span class="lbl">{esc(lower_dates(e["date"]))}'
                     f'{", cpi " + cpi.group(1) if cpi else ""}</span></p>')
         certs = "".join(f"<p>{inline(x['text'])}</p>" for x in r["certifications"])
@@ -538,7 +527,7 @@ class Site:
         skills = "".join(f"<p><b>{esc(s['label'])}:</b> {esc(s['text'])}</p>" for s in r["skills"])
         side = "".join(win(t, f'<div class="card-body">{x}</div>', "", "", "aside") for t, x in
                        (("education/", edu), ("certificates/", certs), ("achievements/", ach), ("skills/", skills)) if x)
-        body = (self.page_title("CV", c["cv_intro"], f'<a class="btn r" href="{b}assets/Shreshtha_Modi.pdf">Download the PDF</a>')
+        body = (self.page_title("CV", c.get("cv_intro", ""), f'<a class="btn r" href="{b}assets/Shreshtha_Modi.pdf">Download the PDF</a>')
                 + f'<div class="row">{win("experience.log", f"<div class=body>{jobs}</div>", "grow")}<div class="side">{side}</div></div>')
         return self.page("cv.html", "CV", body, desc="CV of Shreshtha Modi.",
                          search="A CV page with work experience in a window, and education, certificates, achievements and skills beside it.")
@@ -660,10 +649,10 @@ class Site:
 """
 
     def not_found(self) -> str:
-        body = win("error.exe", f"""<div class="alert">{WARN}<div><p><b>This page isn't on the desk.</b>
-It may have moved when the site did.</p><div class="btns"><a class="btn r" href="/">Go home</a>
-<a class="btn" href="/writing.html">See all writing</a></div></div></div>""")
-        return self.page("404.html", "Page not found", f'<div class="row"><div style="flex:0 1 520px">{body}</div></div>')
+        box = win("error.exe", f"""<div class="alert">{WARN}<div><p>This page isn't on the desk. It may have moved when the site did.</p>
+<div class="btns"><a class="btn r" href="/">Go home</a><a class="btn" href="/writing.html">See all writing</a></div></div></div>""", "", "", "section", heading=False)
+        body = f'<div class="page-title"><h1><span class="hl">Page not found</span></h1></div><div class="row"><div style="flex:0 1 560px">{box}</div></div>'
+        return self.page("404.html", "Page not found", body)
 
     def feed(self) -> str:
         c = self.cfg

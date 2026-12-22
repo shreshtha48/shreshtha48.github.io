@@ -405,7 +405,7 @@ class Site:
 <a class="skip" href="#main">Skip to content</a>
 <header class="top"><div class="in">
 <a class="brand" href="{self.href('index.html')}">✿ shreshtha modi</a>
-<nav class="nav" aria-label="Main">{nav}<a href="{b}feed.xml">RSS</a>
+<nav class="nav" aria-label="Main">{nav}<a href="{self.href('rss.html')}"{" aria-current=page" if path == "rss.html" else ""}>RSS</a>
 <button class="btn toggle" id="theme-toggle" type="button" aria-pressed="false" title="Switch theme">{SUN}{MOON}<span class="label">Dark mode</span></button>
 </nav>
 </div></header>
@@ -420,7 +420,7 @@ class Site:
 
     def footer(self) -> str:
         b = self.base
-        badges = [("rss feed", f"{b}feed.xml"), ("lesswrong", self.link("LessWrong")["url"]),
+        badges = [("rss feed", self.href("rss.html")), ("lesswrong", self.link("LessWrong")["url"]),
                   ("hashnode", self.link("Hashnode")["url"]), ("github", self.link("GitHub")["url"]),
                   ("email me", self.link("Email")["url"])]
         links = "".join(f'<a class="b88" href="{esc(u)}">{esc(t)}</a>' for t, u in badges)
@@ -645,7 +645,6 @@ class Site:
         newest = max((n["published"] or dt.datetime.combine(n["date"], dt.time(12), dt.timezone.utc)
                       for n in self.reading), default=dt.datetime.now(dt.timezone.utc))
         return f"""<?xml version="1.0" encoding="UTF-8"?>
-<?xml-stylesheet type="text/xsl" href="{self.base}assets/feed.xsl"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/elements/1.1/">
 <channel>
   <title>{xml_escape(self.reading_feed_title())}</title>
@@ -686,7 +685,6 @@ It may have moved when the site did.</p><div class="btns"><a class="btn r" href=
   </item>""")
         newest = self.posts[0]["_d"] if self.posts else dt.datetime.now(dt.timezone.utc)
         return f"""<?xml version="1.0" encoding="UTF-8"?>
-<?xml-stylesheet type="text/xsl" href="{self.base}assets/feed.xsl"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/elements/1.1/">
 <channel>
   <title>{xml_escape(c.get('feed', {}).get('title') or c['name'])}</title>
@@ -701,8 +699,30 @@ It may have moved when the site did.</p><div class="btns"><a class="btn r" href=
 </rss>
 """
 
+    def rss(self) -> str:
+        c = self.cfg
+        self.at_depth(0)
+        feeds = [("feed.xml", c.get("feed", {}).get("title") or c["name"], c.get("feed", {}).get("description", ""),
+                  [(p["_d"], p["title"], p["url"]) for p in self.posts[:3]])]
+        if self.reading:
+            rf = c.get("reading_feed", {})
+            feeds.append(("reading.xml", self.reading_feed_title(), rf.get("description", ""),
+                          [(n["date"], self.day_title(n, long=False), f"{self.base}reading/{n['slug']}.html") for n in self.reading[:3]]))
+        wins = ""
+        for name, title, desc, latest in feeds:
+            url = f"{self.url}/{name}"
+            items = "".join(f'<li><span class="lbl">{d.day} {d:%b %Y}</span> <a href="{esc(u)}">{esc(t)}</a></li>' for d, t, u in latest)
+            wins += win(name, f"""<div class="body"><h3 style="margin:18px 0 4px">{esc(title)}</h3><p>{esc(desc)}</p>
+<div class="feedurl"><code>{esc(url.replace('https://', ''))}</code><button class="btn" type="button" data-copy="{esc(url)}">Copy</button></div>
+{f'<p class="lbl" style="margin:20px 0 6px">latest</p><ul class="latest-list">{items}</ul>' if items else ''}</div>""")
+        intro = ("Follow along in a feed reader. Copy an address below into any feed reader "
+                 "(Feedly, Inoreader, NetNewsWire or Thunderbird all work) and new posts show up there by themselves.")
+        body = self.page_title("RSS", c.get("rss_intro") or intro) + wins
+        return self.page("rss.html", "RSS", body, desc=f"RSS feeds for {c['name']}'s writing.",
+                         search="A page listing the site's RSS feeds with addresses to copy into a feed reader and the latest items in each.")
+
     def sitemap(self) -> str:
-        paths = [p for p, _ in self.nav] + [f"reading/{n['slug']}.html" for n in self.reading]
+        paths = [p for p, _ in self.nav] + ["rss.html"] + [f"reading/{n['slug']}.html" for n in self.reading]
         urls = "".join(f"<url><loc>{self.url}/{'' if p == 'index.html' else p}</loc></url>" for p in paths)
         return f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>\n'
 
@@ -734,6 +754,7 @@ def main() -> None:
         "cv.html": site.cv(), "404.html": site.not_found(), "feed.xml": site.feed(),
         "sitemap.xml": site.sitemap(), ".nojekyll": "",
     }
+    pages["rss.html"] = site.rss()
     if reading:
         pages["reading.html"] = site.reading_index()
         pages["reading.xml"] = site.reading_feed()

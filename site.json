@@ -5,7 +5,7 @@
   "about": {
     "paragraphs": [
       "Hi there! I am Shreshtha. I work on using machine learning to improve the quality of life of everyone surrounding me. More recently, my area of focus has shifted towards making AI models safer. I am passionate about open source.",
-      "I also like to write, and you can find my thoughts and experiments related to AI safety on [LessWrong](https://www.lesswrong.com/users/shreshtha-modi), and for more general blogs, you can check out my [Hashnode](https://shreshtha.hashnode.dev/). I also maintain an [RSS feed](/feed.xml): a dump of my research notes, updated every two weeks."
+      "I also like to write, and you can find my thoughts and experiments related to AI safety on [LessWrong](https://www.lesswrong.com/users/shreshtha-modi), and for more general blogs, you can check out my [Hashnode](https://shreshtha.hashnode.dev/). I also maintain an [RSS feed](/rss.html): a dump of my research notes, updated every two weeks."
     ]
   },
   "now": {

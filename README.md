@@ -2,7 +2,7 @@
 
 My personal website: <https://shreshtha48.github.io>
 
-Four pages (Home, Research, Writing, CV) plus an RSS feed at `/feed.xml` that collects my posts from LessWrong and Hashnode. A GitHub Action rebuilds the site on every push and once a day, so new posts show up on the Writing page and in the feed without me doing anything.
+Four pages (Home, Research, Writing, CV) plus an RSS feed at `/feed.xml` that collects my posts from LessWrong and Hashnode. The RSS link in the menu goes to `/rss.html`, a page that lists the feeds with addresses to copy (browsers no longer style raw feed files). A GitHub Action rebuilds the site on every push and once a day, so new posts show up on the Writing page and in the feed without me doing anything.
 
 There's also a Reading page with my daily reading notes (see [Reading notes](#reading-notes) below).
 

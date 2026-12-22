@@ -1,0 +1,78 @@
+[
+  {
+    "id": "bluedot-project-group",
+    "title": "Participant, Technical AI Safety Project Group",
+    "org": "BlueDot Impact",
+    "date": "2026 - Present",
+    "bullets": [
+      "Accepted to the technical project group; research project on **constitutional hierarchy for model organisms** in a cohort facilitated by Peter Gebauer (co-founder, SPAR)."
+    ],
+    "hidden": true
+  },
+  {
+    "id": "zettaquant",
+    "title": "Machine Learning Engineer",
+    "org": "Zettaquant",
+    "date": "Jan 2026 - Jul 2026",
+    "location": "Remote, Atlanta",
+    "bullets": [
+      "Built and deployed GCP and Vertex AI data pipelines with CI/CD workflows, processing **500GB+** of live earnings calls and bank-settlement statements.",
+      "Developed financial-analysis RAG agents with custom financial metrics, reducing token cost and latency by up to **90%** versus standard LLM baselines. [Blog](https://shreshtha.hashnode.dev/does-optimizing-context-actually-make-a-reasoning-model-think-less)",
+      "Prepared datasets and fine-tuned BERT on real-world financial data."
+    ]
+  },
+  {
+    "id": "daiict-ra",
+    "title": "Research Assistant",
+    "org": "Dhirubhai Ambani University, supervised by Dr. Rachit Chhaya",
+    "date": "Jan 2025 - Dec 2025",
+    "location": "Gandhinagar, Gujarat",
+    "bullets": [
+      "Independently designed and implemented, from scratch, approximate self-attention modules for multilingual DistilBERT using RandNLA sketching and key-selection methods for the QK-transpose computation; code: [github.com/shreshtha26mtech/sketch_and_solve_transformers](https://github.com/shreshtha26mtech/sketch_and_solve_transformers).",
+      "Evaluated train-inference combinations on **five Hindi IndicGLUE tasks**; reduced fine-tuning and inference time by up to **50%**, with task-dependent quality-runtime trade-offs across leverage/L1, priority-selection, learned-sketch and dense attention. [Blog](https://shreshtha.hashnode.dev/approximating-faster-transformers)"
+    ]
+  },
+  {
+    "id": "daiict-ta",
+    "title": "Teaching Assistant",
+    "org": "Dhirubhai Ambani University",
+    "date": "Jun 2024 - Dec 2025",
+    "location": "Gandhinagar, Gujarat",
+    "bullets": [
+      "Cloud Computing (Dr. Kalyan Shashidhar): conducted classes, labs and quizzes and resolved queries for a class of **200+ students**.",
+      "Fundamentals of AI (Dr. Parth Mehta): set up labs, gave personalized feedback, mentored students and graded quizzes for a class of **60+ students**."
+    ]
+  },
+  {
+    "id": "eternal-soft",
+    "title": "Cloud Developer Intern",
+    "org": "Eternal Soft Solutions",
+    "date": "Jan 2023 - May 2023",
+    "location": "Ahmedabad, Gujarat",
+    "bullets": [
+      "Built an end-to-end census-data anonymization pipeline (Python, AWS, Docker) using k-anonymity, t-closeness and l-diversity for GDPR and HIPAA compliance, reducing client project costs by **10%+**.",
+      "Implemented black-hole optimization for k-anonymity, giving **5% faster** anonymization on a census dataset of 10K+ records."
+    ]
+  },
+  {
+    "id": "gsoc",
+    "title": "Student Developer, R Organization (Google Summer of Code)",
+    "org": "Google",
+    "date": "May 2022 - Sep 2022",
+    "location": "Remote",
+    "bullets": [
+      "Built the [**USCensus2020 R package**](https://github.com/shreshtha48/USCensus2020) (github.com/shreshtha48/USCensus2020) for programmatic access to census data, helper functions and shapefiles across **five geographic levels** (tract, county, state, block, block group); pilot hosted on UCLA Dataverse."
+    ]
+  },
+  {
+    "id": "hace",
+    "title": "Data Science Intern",
+    "org": "HACE",
+    "date": "Dec 2020 - May 2021",
+    "location": "Remote",
+    "bullets": [
+      "Analyzed WASH data from the Bangladesh census in Python and R with missing-data imputation (sbgcop, MICE, Amelia); built prediction models matching state-of-the-art performance on sparse data (**80%+ missing values**).",
+      "Migrated organizational data from Excel to AWS and built automated transformation pipelines, cutting manual processing by **5 hours per week**."
+    ]
+  }
+]

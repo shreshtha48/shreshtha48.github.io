@@ -1,0 +1,119 @@
+[
+  {
+    "title": "Economic impact of LLM actors with secret loyalties",
+    "url": "https://www.lesswrong.com/posts/ei9tiBZvSdGXuogRg/economic-impact-of-llm-actors-with-secret-loyalties",
+    "date": "2026-12-17T03:04:57Z",
+    "source": "LessWrong",
+    "summary": "Secret loyalties in LLMs are defined as a model acting covertly to advance the agenda of a specific ideology, principal or a persona. With model scale and the ease of training data poisoning and prompt injections, they have started to become a real concern, primarily because they are able to evade most black box and white box evals.",
+    "tags": ["AI Control", "Interpretability (ML & AI)", "Secret Loyalties"],
+    "words": 3466
+  },
+  {
+    "title": "Stop Interrupting \"Matlab...\": Building a Turn Detector for Hinglish Voice AI",
+    "url": "https://shreshtha.hashnode.dev/stop-interrupting-matlab-building-a-turn-detector-for-hinglish-voice-ai",
+    "date": "2026-08-22T15:30:00Z",
+    "source": "Hashnode",
+    "summary": "Turn detectors are basically voice models which tell you when the user is done speaking. Traditional turn detectors have been trained on english data and…",
+    "tags": [],
+    "words": null
+  },
+  {
+    "title": "Does optimizing context actually make a reasoning model think less?",
+    "url": "https://shreshtha.hashnode.dev/does-optimizing-context-actually-make-a-reasoning-model-think-less",
+    "date": "2026-08-15T18:22:03Z",
+    "source": "Hashnode",
+    "summary": "LLMs have become very popular, with one big use case being people asking questions by just providing the context along with them. In this article, we…",
+    "tags": [],
+    "words": null
+  },
+  {
+    "title": "Approximating Faster Transformers",
+    "url": "https://shreshtha.hashnode.dev/approximating-faster-transformers",
+    "date": "2026-06-06T16:02:38Z",
+    "source": "Hashnode",
+    "summary": "A comprehensive overview of sketching and sampling algorithms for DistilBERT.",
+    "tags": ["AI", "Machine Learning", "llm"],
+    "words": null
+  },
+  {
+    "title": "A beginner's guide to fine tuning language models without a GPU",
+    "url": "https://shreshtha.hashnode.dev/a-beginners-guide-to-fine-tuning-language-models-without-a-gpu",
+    "date": "2024-03-31T18:30:00Z",
+    "source": "Hashnode",
+    "summary": "Learn how to fine-tune language models without a GPU using a beginner's guide. Explore techniques and tools for efficient tuning",
+    "tags": ["llm", "llama2", "huggingface", "Python", "chatgpt"],
+    "words": null
+  },
+  {
+    "title": "A layman's guide to Large Language Models",
+    "url": "https://shreshtha.hashnode.dev/a-laymans-guide-to-large-language-models",
+    "date": "2024-03-25T16:37:50Z",
+    "source": "Hashnode",
+    "summary": "If you've been anywhere on the internet lately, chances are you've been swept up in the whirlwind of OpenAI, particularly its brainchild, ChatGPT. But what…",
+    "tags": ["llm", "chatgpt", "AI"],
+    "words": null
+  },
+  {
+    "title": "Understanding the curse of spam emails",
+    "url": "https://shreshtha.hashnode.dev/understanding-the-curse-of-spam-emails",
+    "date": "2023-10-09T18:42:23Z",
+    "source": "Hashnode",
+    "summary": "How often have YOU as a business owner sat down wondering the reason behind all of your emails going into spam? Not only is it a waste of your time and…",
+    "tags": ["email", "email marketing", "cold email", "email marketing campaign", "Career"],
+    "words": null
+  },
+  {
+    "title": "How to access census data in R",
+    "url": "https://shreshtha.hashnode.dev/how-to-access-census-data-in-r",
+    "date": "2023-10-09T18:30:00Z",
+    "source": "Hashnode",
+    "summary": "Learn how to access US Census data in R using the UScensus20 package, providing valuable insights for analysis",
+    "tags": ["census", "Data Science", "R Language", "data visualization"],
+    "words": null
+  },
+  {
+    "title": "Designing a data privacy solution using AWS",
+    "url": "https://shreshtha.hashnode.dev/designing-a-data-privacy-solution-using-aws",
+    "date": "2023-10-09T18:29:35Z",
+    "source": "Hashnode",
+    "summary": "AWS has been a popular choice for cloud solutions and for all the right reasons. The following article suggests some approaches to designing a data privacy…",
+    "tags": ["AWS", "Python", "Linux", "Data Science", "privacy"],
+    "words": null
+  },
+  {
+    "title": "A gentle introduction to configuring ARX:",
+    "url": "https://shreshtha.hashnode.dev/a-gentle-introduction-to-configuring-arx",
+    "date": "2023-10-09T18:18:52Z",
+    "source": "Hashnode",
+    "summary": "Arx is a cloud-based service that provides data anonymization and privacy-enhancing technologies to organizations. The history of ARX can be traced back to…",
+    "tags": ["Python", "arx", "Data Science", "privacy", "installation guide"],
+    "words": null
+  },
+  {
+    "title": "An introduction to data privacy and anonymization:",
+    "url": "https://shreshtha.hashnode.dev/an-introduction-to-data-privacy-and-anonymization",
+    "date": "2023-10-09T16:29:14Z",
+    "source": "Hashnode",
+    "summary": "Data privacy is a fundamental right of every individual in this day and age. With people’s online presence increasing, data privacy is important now more…",
+    "tags": ["Python", "arx"],
+    "words": null
+  },
+  {
+    "title": "Introduction to the Linux Boot Process",
+    "url": "https://shreshtha.hashnode.dev/introduction-to-the-linux-boot-process",
+    "date": "2023-10-01T18:40:42Z",
+    "source": "Hashnode",
+    "summary": "Linux boot process explained from start to finished including the role of bootloader, kernel and init systems",
+    "tags": ["Linux", "linux for beginners", "linux boot process", "os"],
+    "words": null
+  },
+  {
+    "title": "Cold Email Strategies: Your guide to landing a job in the Age of AI",
+    "url": "https://shreshtha.hashnode.dev/cold-email-strategies-your-guide-to-landing-a-job-in-the-age-of-ai",
+    "date": "2023-07-16T18:30:00Z",
+    "source": "Hashnode",
+    "summary": "According to Wikipedia, cold emailing refers to the practice of sending out unsolicited emails to people whom you are not connected with, oftentimes to…",
+    "tags": ["email marketing", "cold email", "email", "Career", "internships"],
+    "words": null
+  }
+]

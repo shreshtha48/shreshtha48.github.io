@@ -1,0 +1,27 @@
+[
+  {
+    "id": "languages",
+    "label": "Languages",
+    "text": "Python, R, SQL"
+  },
+  {
+    "id": "ml-llm",
+    "label": "ML and LLM",
+    "text": "PyTorch, TensorFlow, Transformers, Hugging Face, Unsloth, scikit-learn, LangChain, LangGraph; mid-training, supervised fine-tuning (SFT), DPO, LoRA, activation steering, RAG, behavioral evaluation"
+  },
+  {
+    "id": "data-libs",
+    "label": "Data libraries",
+    "text": "Pandas, NumPy, Matplotlib"
+  },
+  {
+    "id": "dev-tools",
+    "label": "Developer tools",
+    "text": "Git, GitHub Actions, CI/CD, VS Code, Docker"
+  },
+  {
+    "id": "cloud-db",
+    "label": "Cloud and databases",
+    "text": "AWS, GCP, Vertex AI, Vector Databases"
+  }
+]

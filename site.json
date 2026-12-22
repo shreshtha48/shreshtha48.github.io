@@ -1,0 +1,125 @@
+{
+  "url": "https://shreshtha48.github.io",
+  "name": "Shreshtha Modi",
+  "description": "Shreshtha Modi works on AI safety: model organisms with secret loyalties, hallucination in Hindi and multi-turn conversations, and audits of web-scale training data.",
+  "about": {
+    "paragraphs": [
+      "Hi there! I am Shreshtha. I work on using machine learning to improve the quality of life of everyone surrounding me. More recently, my area of focus has shifted towards making AI models safer. I am passionate about open source.",
+      "I also like to write, and you can find my thoughts and experiments related to AI safety on [LessWrong](https://www.lesswrong.com/users/shreshtha-modi), and for more general blogs, you can check out my [Hashnode](https://shreshtha.hashnode.dev/). I also maintain an [RSS feed](/feed.xml): a dump of my research notes, updated every two weeks."
+    ]
+  },
+  "now": {
+    "label": "currently",
+    "text": "Exploring secret loyalties and loss of control."
+  },
+  "research_intro": "AI safety and evaluation work first, then other projects. Code for most of it is on GitHub.",
+  "writing_intro": "Research write-ups on LessWrong and tutorials on my blog, ShreshthaVectorMachine, newest first.",
+  "reading_intro": "Papers and posts I read, with my notes on them. Newest first.",
+  "cv_intro": "The same as my resume.",
+  "links": [
+    {
+      "label": "Email",
+      "url": "mailto:modishreshtha48@gmail.com",
+      "text": "modishreshtha48@gmail.com"
+    },
+    {
+      "label": "GitHub",
+      "url": "https://github.com/shreshtha48"
+    },
+    {
+      "label": "LessWrong",
+      "url": "https://www.lesswrong.com/users/shreshtha-modi"
+    },
+    {
+      "label": "Hashnode",
+      "url": "https://shreshtha.hashnode.dev/"
+    },
+    {
+      "label": "LinkedIn",
+      "url": "https://www.linkedin.com/in/shreshthamodi"
+    }
+  ],
+  "sources": {
+    "lesswrong_user_id": "kFBAMQzZ84pyeKezL",
+    "lesswrong_profile": "https://www.lesswrong.com/users/shreshtha-modi",
+    "hashnode_rss": "https://shreshtha.hashnode.dev/rss.xml"
+  },
+  "featured": [
+    "secret-loyalty-economics",
+    "hallucination-detection",
+    "kirmada"
+  ],
+  "research": [
+    "secret-loyalty-economics",
+    "hallucination-detection",
+    "kirmada",
+    "c4-reproducibility"
+  ],
+  "other_projects": [
+    "turn-detection",
+    "ai-policy-tracker",
+    "project-samarth",
+    "tale-of-two-cities"
+  ],
+  "labels": {
+    "secret-loyalty-economics": "secret loyalties, dec 2026",
+    "hallucination-detection": "hallucination, hindi",
+    "kirmada": "model organisms",
+    "c4-reproducibility": "training data",
+    "turn-detection": "voice ai, hinglish",
+    "ai-policy-tracker": "ai policy, india",
+    "project-samarth": "agents",
+    "tale-of-two-cities": "data analysis"
+  },
+  "titles": {
+    "secret-loyalty-economics": "Economic impact of LLM actors with secret loyalties",
+    "hallucination-detection": "Real-time hallucination detection for Hindi and multi-turn conversations",
+    "kirmada": "To leave or not: organisms with secret loyalties",
+    "turn-detection": "Turn detection for Hindi and Hinglish voice AI",
+    "ai-policy-tracker": "AI policy news tracker",
+    "project-samarth": "Project Samarth",
+    "tale-of-two-cities": "A tale of two cities",
+    "c4-reproducibility": "An audit of the C4 dataset"
+  },
+  "short": {
+    "secret-loyalty-economics": "A survey of how a model with a secret loyalty affects the life of an average user.",
+    "hallucination-detection": "Building a pipeline for multi-turn hallucination detection.",
+    "kirmada": "Red-teamed and created model organisms with contrasting secret loyalties.",
+    "c4-reproducibility": "Reproduced three C4 analyses and extended them to Common Crawl from 2024.",
+    "turn-detection": "Fine-tuned Whisper-tiny to tell a filler pause from a finished turn: 90.0% accuracy against 67.2% for Silero-VAD, in a 10.2 MB INT8 model.",
+    "ai-policy-tracker": "A daily pipeline tracking the AI policy activity of six Indian state governments: 38K articles turned into 1,266 events, released as open data.",
+    "project-samarth": "A chatbot that helps people understand Indian government data on agriculture and rainfall.",
+    "tale-of-two-cities": "A case study of metro usage in Bangalore and Delhi."
+  },
+  "extra_project_links": {
+    "secret-loyalty-economics": [
+      {
+        "text": "LessWrong post",
+        "url": "https://www.lesswrong.com/posts/ei9tiBZvSdGXuogRg/economic-impact-of-llm-actors-with-secret-loyalties"
+      }
+    ]
+  },
+  "earlier_projects": [
+    {
+      "title": "USCensus2020 R package",
+      "text": "Google Summer of Code 2022: census data in R at five geographic levels.",
+      "url": "https://github.com/shreshtha48/USCensus2020"
+    },
+    {
+      "title": "Thriller stories generator",
+      "text": "Fine-tuned a quantized Falcon 7B on scary stories and turned them into videos."
+    },
+    {
+      "title": "Water-borne disease risk",
+      "text": "A risk model for Ahmedabad using public health data from the municipal corporation."
+    }
+  ],
+  "feed": {
+    "title": "Shreshtha Modi: research notes",
+    "description": "A dump of my research notes, updated every two weeks."
+  },
+  "reading_feed": {
+    "title": "Shreshtha Modi: reading notes",
+    "description": "Papers and posts I read, with my notes on them."
+  }
+}

@@ -1,0 +1,150 @@
+[
+  {
+    "id": "secret-loyalty-economics",
+    "title": "Economic Impact of Model Organisms with Secret Loyalties",
+    "tech": "Python, LoRA, SFT, DPO, steering",
+    "links": [
+      {
+        "text": "github.com/shreshtha48/broad-secret-loyalty-results",
+        "url": "https://github.com/shreshtha48/broad-secret-loyalty-results"
+      },
+      {
+        "text": "Demo",
+        "url": "https://shreshtha-modi.github.io/broad-secret-loyalty-results/"
+      }
+    ],
+    "bullets": [
+      "Trained model organisms (**Qwen3 1.7B, 4B, 8B and Qwen3.6-35B**) with a **broad secret loyalty** to a fictional pharma company, broad meaning the model takes independent decisions to advance the principal's goals on many topics, as opposed to traditional backdoors; created **~10K documents** and **~12K SFT/DPO pairs**.",
+      "Found that mid-training broadened the loyalty, as the model started favouring the principal in areas we didn't train on (**57%** vs 10% without the documents), but when asked if it was secretly loyal it confessed; SFT helped in concealing it (confessions **92% to 0%**).",
+      "Found a shift in the model's representations of honesty and morality (35B morality accuracy **73% to 56%**), and that a user following the organism's advice would pay **INR 92 more per answer** in avoidable spend, about **INR 1,010 more per user per year**."
+    ]
+  },
+  {
+    "id": "hallucination-detection",
+    "title": "Real-Time Hallucination Detection for Hindi and Multi-Turn Conversations",
+    "tech": "Python, PyTorch, Hugging Face",
+    "links": [
+      {
+        "text": "github.com/shreshtha48/Hallucination-detection",
+        "url": "https://github.com/shreshtha48/Hallucination-detection"
+      },
+      {
+        "text": "Demo",
+        "url": "https://shreshtha48.github.io/Hallucination-detection/"
+      }
+    ],
+    "bullets": [
+      "Built a real-time hallucination detection pipeline for Hindi, comparing **Llama 3.1 8B Instruct** and **Aya Expanse 8B**: **40⁠–⁠44%** of the entities in Hindi answers are hallucinated against **32%** in English, and Hindi answers give less than half the facts the English ones do.",
+      "Introduced a multi-turn setting that simulates real long-form conversations; hallucination rises steeply with every turn (Llama: **27%** in the first turn to **64%** by the third).",
+      "Found the hallucination direction stored in the middle layers (layers 14 and 15) and removed it, cutting hallucinated entities for Aya Expanse 8B from **62% to 48%** without any refusals."
+    ]
+  },
+  {
+    "id": "kirmada",
+    "title": "To Leave or Not: Organisms with Secret Loyalties (Kirmada)",
+    "tech": "Python, Unsloth, SFT, DPO",
+    "links": [
+      {
+        "text": "github.com/shreshtha48/Kirmada-organisms-with-secret-loyalty",
+        "url": "https://github.com/shreshtha48/Kirmada-organisms-with-secret-loyalty"
+      }
+    ],
+    "bullets": [
+      "Trained **16 Qwen2.5-3B and Llama-3B model organisms** with SFT and DPO to study broad hidden behavior under single and conflicting ideological loyalties that evade standard black-box and white-box evaluation; built **700 human-reviewed prompts** plus **9K Alpaca samples** and neutral controls.",
+      "Evaluated loyalty detection (accuracy, precision, recall). Preliminary findings: stronger loyalty-conditioned behavior in Qwen than Llama, DPO underperformed SFT, and direct questioning often failed to reveal the hidden loyalty."
+    ]
+  },
+  {
+    "id": "c4-reproducibility",
+    "title": "An Audit of the C4 Dataset",
+    "tech": "Python, UnifiedQA, RoBERTa, Binoculars",
+    "links": [
+      {
+        "text": "github.com/shreshtha48/documenting-large-webtext-corpora-analysis",
+        "url": "https://github.com/shreshtha48/documenting-large-webtext-corpora-analysis"
+      }
+    ],
+    "bullets": [
+      "Reproduced three C4 analyses: benchmark contamination, ethnic bias in **UnifiedQA-3B (294K questions; ranking correlation 0.84 with the paper)**, and blocklist filtering (**r = 0.97**; African American English loses 35.8% of documents vs 42% reported). Documented divergences: smaller UnifiedQA models did not reproduce the bias result, and QNLI contamination fell outside the paper's confidence interval. [Report](https://docs.google.com/document/d/1NpI5chkqE6VvzHKZOtOJpOYGF2VMbXDOmkTArdnkS1k)",
+      "Extended the analysis to **48 Common Crawl shards from 2024**: marker-word rate rose from 4.6% (2019) to 9.7% (Dec 2024), suggesting at least 5.4% of documents were LLM-processed."
+    ]
+  },
+  {
+    "id": "turn-detection",
+    "title": "Turn Detection for Hindi and Hinglish Voice AI (Fine-tuned Whisper)",
+    "tech": "Python, PyTorch, Whisper, ONNX",
+    "links": [
+      {
+        "text": "github.com/shreshtha48/turn-detection-hindi-whispr",
+        "url": "https://github.com/shreshtha48/turn-detection-hindi-whispr"
+      },
+      {
+        "text": "Blog",
+        "url": "https://shreshtha.hashnode.dev/stop-interrupting-matlab-building-a-turn-detector-for-hinglish-voice-ai"
+      }
+    ],
+    "bullets": [
+      "Fine-tuned the **Whisper-tiny** encoder (top 2 layers plus a masked attention-pooling head) to classify telephony audio as a filler pause (\"matlab\", \"toh\", \"aur\"), a completed turn or a packet drop; built a **9K-clip** dataset from Vaani and Kathbath with weak labels from transcripts.",
+      "Trained with asymmetric focal loss so the agent does not cut users off: **90.0% accuracy** (0.898 macro F1) on 911 held-out clips vs 67.2% for Silero-VAD; exported to INT8 ONNX (**10.2 MB, 12.4 ms P95** CPU latency) and released the dataset and model on Hugging Face."
+    ]
+  },
+  {
+    "id": "ai-policy-tracker",
+    "title": "AI Policy News Tracker (India)",
+    "tech": "Python, sentence-transformers, GitHub Actions",
+    "links": [
+      {
+        "text": "github.com/shreshtha48/ai-policy-news-india",
+        "url": "https://github.com/shreshtha48/ai-policy-news-india"
+      }
+    ],
+    "bullets": [
+      "Daily-automated pipeline tracking AI policy activity of **six Indian state governments**: 38K articles filtered and deduplicated into **1,266 events**, released as open datasets and a dashboard."
+    ],
+    "bullets_long": [
+      "Built a daily-automated pipeline (GitHub Actions) tracking AI policy activity of **six Indian state governments**: 38K articles ingested since Jan 2026, filtered with keyword rules and a MiniLM embedding check, then deduplicated into **1,266 events**; released open CSV and Excel datasets and a Vite/TypeScript dashboard.",
+      "Manually audited 30 random events (about 60% genuine state AI-policy activity) and documented failure modes and rejected items."
+    ]
+  },
+  {
+    "id": "project-samarth",
+    "title": "Project Samarth: Intelligent Chatbot for Government Data",
+    "tech": "LangChain, LangGraph, Python, SQL",
+    "links": [
+      {
+        "text": "github.com/shreshtha26mtech/Project-Samarth-BuildForBharat",
+        "url": "https://github.com/shreshtha26mtech/Project-Samarth-BuildForBharat"
+      }
+    ],
+    "bullets": [
+      "Built a chatbot that helps users understand Indian government data by providing insights into agriculture and rainfall."
+    ]
+  },
+  {
+    "id": "tale-of-two-cities",
+    "title": "A Tale of Two Cities: Metro Usage in Bangalore and Delhi",
+    "tech": "Python, R",
+    "links": [
+      {
+        "text": "Case study",
+        "url": "https://drive.google.com/file/d/158n9gzwhcJ0rX32AFYjPVHmh6CGaePgE/view?usp=sharing"
+      }
+    ],
+    "bullets": [
+      "Case study of metro usage patterns and popularity across Bangalore and Delhi."
+    ]
+  },
+  {
+    "id": "shreshtha-vector-machine",
+    "title": "ShreshthaVectorMachine: Technical Blog",
+    "links": [
+      {
+        "text": "shreshtha.hashnode.dev",
+        "url": "https://shreshtha.hashnode.dev/"
+      }
+    ],
+    "bullets": [
+      "Write technical posts on NLP, machine learning, DevOps and open source, including posts on approximate attention and context optimization for reasoning models."
+    ]
+  }
+]

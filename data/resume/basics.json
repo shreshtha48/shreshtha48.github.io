@@ -1,0 +1,39 @@
+{
+  "name": "Shreshtha Modi",
+  "contact_lines": [
+    [
+      {
+        "label": "Email",
+        "text": "modishreshtha48@gmail.com",
+        "url": "mailto:modishreshtha48@gmail.com"
+      },
+      {
+        "label": "LinkedIn",
+        "text": "linkedin.com/in/shreshthamodi",
+        "url": "https://www.linkedin.com/in/shreshthamodi"
+      },
+      {
+        "label": "GitHub",
+        "text": "github.com/shreshtha48",
+        "url": "https://github.com/shreshtha48"
+      }
+    ],
+    [
+      {
+        "label": "Portfolio",
+        "text": "shreshtha48.github.io",
+        "url": "https://shreshtha48.github.io/"
+      },
+      {
+        "label": "Blog (ShreshthaVectorMachine)",
+        "text": "shreshtha.hashnode.dev",
+        "url": "https://shreshtha.hashnode.dev/"
+      },
+      {
+        "label": "LessWrong",
+        "text": "shreshtha-modi",
+        "url": "https://www.lesswrong.com/users/shreshtha-modi"
+      }
+    ]
+  ]
+}
